@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Pundarick Ghosh - BCA Student Portfolio and Offline Quiz Arena">
+<title>Pundarick Ghosh | Portfolio & Quiz Arena</title>
+<style>
+:root{--bg:#060812;--panel:#0e1322;--panel2:#131a2c;--text:#f4f7ff;--muted:#9aa5bd;--line:#26304a;--purple:#7c5cff;--cyan:#21d4fd;--red:#ff4d67;--blue:#388cff;--yellow:#ffd43b;--green:#34d399}
+*{box-sizing:border-box;margin:0;padding:0;scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:radial-gradient(circle at 10% 10%,#1b1240 0,transparent 30%),radial-gradient(circle at 90% 40%,#062b3a 0,transparent 28%),var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+a{text-decoration:none;color:inherit}.container{width:min(1120px,92%);margin:auto}
+header{position:fixed;z-index:99;top:0;width:100%;padding:16px 0;background:rgba(6,8,18,.65);backdrop-filter:blur(18px);border-bottom:1px solid transparent;transition:.3s}
+header.scrolled{border-color:var(--line);background:rgba(6,8,18,.9)}
+.nav{display:flex;align-items:center;justify-content:space-between}.logo{font-size:1.3rem;font-weight:800}.logo span{color:var(--purple)}
+.navlinks{display:flex;gap:24px;list-style:none}.navlinks a{color:var(--muted);font-size:.9rem}.navlinks a:hover{color:#fff}
+.menu{display:none;background:none;border:0;color:#fff;font-size:1.6rem}
+section{padding:105px 0}.hero{min-height:100vh;display:flex;align-items:center;padding-top:130px}
+.badge{display:inline-block;padding:7px 13px;border:1px solid #31405d;background:#11182a;border-radius:999px;color:#aeb9d3;font-size:.8rem;margin-bottom:20px}
+h1{font-size:clamp(3rem,8vw,6.5rem);line-height:.98;letter-spacing:-4px}.gradient{background:linear-gradient(100deg,#fff,#a58fff,#4ee8ff);-webkit-background-clip:text;color:transparent}
+.hero h2{font-size:clamp(1.2rem,3vw,1.7rem);color:var(--muted);margin:20px 0 12px}.hero p{max-width:650px;color:var(--muted);font-size:1.05rem}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.btn{border:1px solid var(--line);border-radius:12px;padding:12px 19px;font-weight:700;cursor:pointer;background:#12182a;color:#fff;transition:.25s}.btn:hover{transform:translateY(-2px);border-color:#6650df}.primary{background:linear-gradient(135deg,var(--purple),#5541dc);border:0}
+.title{margin-bottom:38px}.label{color:var(--cyan);font-size:.75rem;letter-spacing:2px;text-transform:uppercase;font-weight:800}.title h2{font-size:clamp(2rem,5vw,3.2rem);margin:5px 0}.title p{color:var(--muted);max-width:650px}
+.grid2{display:grid;grid-template-columns:1.2fr .8fr;gap:20px}.card{background:rgba(14,19,34,.78);border:1px solid var(--line);border-radius:22px;padding:30px;box-shadow:0 20px 70px #0005}
+.card p{color:var(--muted);margin:10px 0}.info{display:grid;gap:12px}.info div{background:#11182a;border:1px solid var(--line);padding:15px;border-radius:14px}.info small{display:block;color:var(--muted);font-size:.7rem;text-transform:uppercase}
+.skills{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}.skill{text-align:center;padding:24px 12px;background:#101629;border:1px solid var(--line);border-radius:18px;transition:.25s}.skill:hover{transform:translateY(-6px);border-color:#6954df}.skill b{display:grid;place-items:center;width:54px;height:54px;margin:auto auto 12px;border-radius:15px;background:#211c47;color:#cfc7ff}
+.projects{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.project{background:#0f1525;border:1px solid var(--line);border-radius:20px;padding:24px}.project h3{margin-bottom:8px}.project p{color:var(--muted);font-size:.9rem}.tag{display:inline-block;padding:4px 8px;background:#1c2140;color:#bbb4ff;border-radius:7px;font-size:.7rem;margin:10px 5px 0 0}
+.timeline{max-width:800px;margin:auto;border-left:2px solid #2c3650;padding-left:30px}.timeline .card{margin-bottom:20px}.date{color:var(--cyan);font-size:.75rem;font-weight:800}
+.quiz-wrap{background:linear-gradient(145deg,#0b1020,#111936);border:1px solid #313d60;border-radius:28px;padding:28px;box-shadow:0 25px 100px #0007}
+.quiz-head{display:flex;justify-content:space-between;gap:15px;align-items:center;flex-wrap:wrap}.quiz-head h3{font-size:1.7rem}.sound{display:flex;gap:8px;align-items:center}
+.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:24px 0}.team{padding:22px;border-radius:18px;border:2px solid var(--line);background:#0e1425;cursor:pointer;transition:.25s}.team:hover{transform:translateY(-4px)}.team.selected{box-shadow:0 0 0 2px #fff4}.team .dot{width:18px;height:18px;border-radius:50%;display:inline-block;margin-right:7px}.red .dot{background:var(--red)}.blue .dot{background:var(--blue)}.yellow .dot{background:var(--yellow)}.green .dot{background:var(--green)}
+.scoreboard{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:20px 0}.score{padding:12px;border:1px solid var(--line);border-radius:12px;background:#0b1120;text-align:center}.score strong{display:block;font-size:1.2rem}.red-text{color:var(--red)}.blue-text{color:var(--blue)}.yellow-text{color:var(--yellow)}.green-text{color:var(--green)}
+.game{display:none}.game.active{display:block}.question{background:#0a1020;border:1px solid #303b5a;border-radius:20px;padding:24px;margin-top:18px}.qmeta{display:flex;justify-content:space-between;color:var(--muted);font-size:.82rem}.timer{font-weight:800;color:var(--cyan)}.qtext{font-size:1.25rem;margin:18px 0}.options{display:grid;grid-template-columns:1fr 1fr;gap:12px}.option{padding:15px;text-align:left;border:1px solid var(--line);background:#121a2e;color:#fff;border-radius:13px;cursor:pointer}.option:hover{border-color:#7560ef}.option.selected{border-color:#8d7aff;background:#272052}.option.correct{border-color:var(--green);background:#0d3529}.option.wrong{border-color:var(--red);background:#3a1420}.option:disabled{cursor:default}.lifelines{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.life{font-size:.78rem;padding:9px 12px}.life:disabled{opacity:.35;cursor:not-allowed}.hidden{display:none!important}
+.result{text-align:center;padding:35px}.result h3{font-size:2.2rem}.leaderboard{margin:20px auto;max-width:650px}.rank{display:flex;justify-content:space-between;padding:13px 16px;background:#11182a;border:1px solid var(--line);margin:8px 0;border-radius:12px}
+.contact{display:grid;grid-template-columns:.8fr 1.2fr;gap:20px}.form{display:grid;gap:13px}.form input,.form textarea{width:100%;padding:13px;border-radius:11px;border:1px solid var(--line);background:#090e1b;color:#fff;outline:0}.form textarea{min-height:130px;resize:vertical}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:.8rem}
+.reveal{opacity:0;transform:translateY(20px);transition:.7s}.reveal.show{opacity:1;transform:none}
+.toast{position:fixed;right:20px;bottom:20px;background:#171f32;border:1px solid var(--line);padding:14px 17px;border-radius:12px;transform:translateY(100px);opacity:0;transition:.3s;z-index:200}.toast.show{transform:none;opacity:1}
+@media(max-width:850px){.skills{grid-template-columns:repeat(3,1fr)}.projects,.contact,.grid2{grid-template-columns:1fr}.team-grid,.scoreboard{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:680px){.navlinks{position:absolute;top:65px;left:4%;right:4%;display:none;flex-direction:column;background:#0d1322;border:1px solid var(--line);padding:12px;border-radius:15px}.navlinks.open{display:flex}.menu{display:block}.skills,.projects,.options{grid-template-columns:1fr}section{padding:75px 0}h1{letter-spacing:-2px}.team-grid,.scoreboard{grid-template-columns:1fr 1fr}.quiz-wrap{padding:18px}.question{padding:18px}}
+</style>
+</head>
+<body>
+<header id="header"><div class="container nav">
+<a class="logo" href="#home">Pundarick<span>.</span></a>
+<ul class="navlinks" id="navlinks"><li><a href="#home">Home</a></li><li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li><li><a href="#projects">Projects</a></li><li><a href="#education">Education</a></li><li><a href="#quiz">Quiz Arena</a></li><li><a href="#contact">Contact</a></li></ul>
+<button class="menu" id="menu">☰</button></div></header>
+
+<main>
+<section class="hero" id="home"><div class="container reveal">
+<span class="badge">● BCA Student • Learning & Building</span>
+<h1>Hi, I'm<br><span class="gradient">Pundarick Ghosh.</span></h1>
+<h2>BCA 2nd Year Student & Aspiring Developer</h2>
+<p>I am a BCA student at Swami Vivekananda University, Barrackpore, passionate about programming, web development and creating useful digital experiences.</p>
+<div class="actions"><a class="btn primary" href="#projects">View My Projects →</a><a class="btn" href="#quiz">Enter Quiz Arena</a><a class="btn" href="#contact">Contact Me</a></div>
+</div></section>
+
+<section id="about"><div class="container"><div class="title reveal"><span class="label">01 / About</span><h2>Building with curiosity.</h2><p>A student developer focused on programming, web development and continuous learning.</p></div>
+<div class="grid2"><div class="card reveal"><h3>About Me</h3><p>I'm Pundarick Ghosh, currently pursuing my Bachelor of Computer Applications at Swami Vivekananda University, Barrackpore.</p><p>I enjoy learning programming concepts, solving problems with code and exploring web technologies. I currently work with C, C++, Python, HTML and CSS.</p></div>
+<div class="info reveal"><div><small>Education</small><b>BCA — 2nd Year</b></div><div><small>University</small><b>Swami Vivekananda University</b></div><div><small>Location</small><b>Barrackpore, West Bengal</b></div><div><small>Focus</small><b>Programming & Web Development</b></div></div></div></div></section>
+
+<section id="skills"><div class="container"><div class="title reveal"><span class="label">02 / Skills</span><h2>My tech toolkit.</h2><p>Technologies I currently know and use.</p></div>
+<div class="skills"><div class="skill reveal"><b>C</b><strong>C</strong><p>Programming</p></div><div class="skill reveal"><b>C++</b><strong>C++</strong><p>Programming</p></div><div class="skill reveal"><b>Py</b><strong>Python</strong><p>Programming</p></div><div class="skill reveal"><b>H5</b><strong>HTML</strong><p>Web Structure</p></div><div class="skill reveal"><b>C3</b><strong>CSS</strong><p>Web Styling</p></div></div></div></section>
+
+<section id="projects"><div class="container"><div class="title reveal"><span class="label">03 / Projects</span><h2>Things I'm building.</h2><p>Editable project cards for your growing portfolio.</p></div>
+<div class="projects"><article class="project reveal"><h3>Student Management System</h3><p>A programming project for storing and managing student information.</p><span class="tag">C++</span><span class="tag">Programming</span></article><article class="project reveal"><h3>Personal Portfolio</h3><p>A responsive portfolio website for showcasing skills, projects and education.</p><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></article><article class="project reveal"><h3>Python Utility App</h3><p>A beginner-to-intermediate Python application demonstrating programming logic.</p><span class="tag">Python</span></article></div></div></section>
+
+<section id="education"><div class="container"><div class="title reveal"><span class="label">04 / Education</span><h2>Academic journey.</h2></div><div class="timeline"><div class="card reveal"><span class="date">Currently • 2nd Year</span><h3>Bachelor of Computer Applications</h3><p>Swami Vivekananda University (SVU), Barrackpore</p><p>Studying programming, data structures, web technologies and computer fundamentals.</p></div><div class="card reveal"><span class="date">Previous Academic Background</span><h3>Higher Secondary Education</h3><p>Editable academic entry.</p></div></div></div></section>
+
+<section id="quiz"><div class="container"><div class="title reveal"><span class="label">05 / Special Feature</span><h2>Pundarick Quiz Arena</h2><p>A fully offline four-team quiz competition with original game-show-style mechanics.</p></div>
+<div class="quiz-wrap reveal">
+<div class="quiz-head"><h3>PUNDRICK QUIZ ARENA</h3><div class="sound">Sound <button class="btn" id="soundBtn">ON</button></div></div>
+<div id="setup"><p style="margin-top:8px;color:var(--muted)">Choose your team</p><div class="team-grid">
+<div class="team red" data-team="red"><span class="dot"></span><b>RED</b><p id="redSetup">Score: 0</p></div>
+<div class="team blue" data-team="blue"><span class="dot"></span><b>BLUE</b><p id="blueSetup">Score: 0</p></div>
+<div class="team yellow" data-team="yellow"><span class="dot"></span><b>YELLOW</b><p id="yellowSetup">Score: 0</p></div>
+<div class="team green" data-team="green"><span class="dot"></span><b>GREEN</b><p id="greenSetup">Score: 0</p></div>
+</div>
+<div class="actions"><button class="btn primary" id="start">START QUIZ</button><button class="btn" id="competition">FOUR-TEAM COMPETITION</button><button class="btn" id="reset">RESET GAME</button></div></div>
+
+<div id="game" class="game">
+<div class="scoreboard" id="scoreboard"></div>
+<div class="quiz-head"><div><b id="turn">RED</b> is playing</div><div class="timer">TIME LEFT: <span id="timer">30</span></div></div>
+<div class="lifelines"><button class="btn life" id="fifty">50:50</button><button class="btn life" id="skip">Skip</button><button class="btn life" id="change">Change Question</button></div>
+<div class="question"><div class="qmeta"><span id="qnum">Question 1 / 10</span><span id="points">100 points</span></div><div class="qtext" id="qtext"></div><div class="options" id="options"></div><div class="actions"><button class="btn primary" id="lock">LOCK ANSWER</button></div></div>
+</div>
+
+<div id="result" class="result hidden"><h3>QUIZ COMPLETE!</h3><p id="resultText"></p><div class="leaderboard" id="leaderboard"></div><div class="actions" style="justify-content:center"><button class="btn primary" id="playAgain">PLAY AGAIN</button><a class="btn" href="#home">BACK TO PORTFOLIO</a></div></div>
+</div></div></section>
+
+<section id="contact"><div class="container"><div class="title reveal"><span class="label">06 / Contact</span><h2>Let's connect.</h2><p>Replace the placeholder links with your real contact details.</p></div><div class="contact"><div class="card reveal"><h3>Get in touch</h3><p>Email: your-email@example.com</p><p>GitHub: github.com/yourusername</p><p>LinkedIn: linkedin.com/in/yourusername</p></div><div class="card reveal"><form class="form" id="contactForm"><input required placeholder="Your name"><input required type="email" placeholder="Your email"><textarea required placeholder="Your message"></textarea><button class="btn primary">Send Message</button></form></div></div></div></section>
+</main>
+<footer><div class="container">© <span id="year"></span> Pundarick Ghosh • Built with HTML, CSS & Vanilla JavaScript • Offline Quiz Arena</div></footer>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
+$('#year').textContent=new Date().getFullYear();
+$('#menu').onclick=()=>$('#navlinks').classList.toggle('open');
+$$('#navlinks a').forEach(a=>a.onclick=()=>$('#navlinks').classList.remove('open'));
+addEventListener('scroll',()=>$('#header').classList.toggle('scrolled',scrollY>30));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}}),{threshold:.12});
+$$('.reveal').forEach(e=>io.observe(e));
+
+const questions=[
+["Computer Fundamentals","Which component is known as the brain of a computer?",["CPU","Monitor","Keyboard","Printer"],0],
+["HTML","Which tag is used to create a hyperlink?",["<link>","<a>","<href>","<url>"],1],
+["CSS","Which property changes text color?",["font-style","background","color","text-style"],2],
+["Python","Which symbol starts a comment in Python?",["//","#","/*","--"],1],
+["C","Which function is the usual entry point of a C program?",["start()","main()","run()","program()"],1],
+["C++","Which operator is used for scope resolution?",[".","::","->",":"],1],
+["HTML","Which tag creates the largest heading?",["<h6>","<head>","<h1>","<title>"],2],
+["CSS","Which unit is relative to the root font size?",["px","em","rem","cm"],2],
+["Python","Which keyword defines a function?",["func","define","def","function"],2],
+["C","Which header is commonly used for printf()?",["stdio.h","stdlib.h","string.h","math.h"],0],
+["C++","Which feature allows one function name to have different parameter lists?",["Inheritance","Overloading","Encapsulation","Casting"],1],
+["JavaScript Basics","Which keyword declares a block-scoped variable?",["var","let","define","dim"],1],
+["Computer Fundamentals","What does RAM stand for?",["Read Access Memory","Random Access Memory","Rapid Access Module","Run Access Memory"],1],
+["HTML","Which attribute provides alternative text for an image?",["src","href","alt","titleonly"],2],
+["CSS","Which property makes a flex container?",["display:flex","position:flex","layout:flex","flex:on"],0],
+["Python","What is the result of 2 ** 3?",["5","6","8","9"],2],
+["C","Which symbol ends most C statements?",[".",";"," :",","],1],
+["C++","Which header provides std::cout?",["<iostream>","<stdio.h>","<input>","<stream>"],0],
+["Logic","If all A are B and all B are C, then all A are what?",["A","B","C","None"],2],
+["Computer Fundamentals","Which device is primarily used to enter text?",["Monitor","Keyboard","Speaker","Projector"],1],
+["HTML","Which element creates an unordered list?",["<ol>","<ul>","<list>","<li>"],1],
+["CSS","Which property controls spacing inside an element?",["margin","padding","border","gap-only"],1],
+["Python","Which collection is ordered and mutable?",["tuple","list","set","frozenset"],1],
+["C","Which loop is guaranteed to execute its body at least once?",["for","while","do-while","if"],2],
+["C++","Which concept hides implementation details?",["Encapsulation","Compilation","Iteration","Recursion"],0],
+["JavaScript Basics","Which method writes a message to the browser console?",["console.log()","print()","write.console()","log.console()"],0],
+["Computer Fundamentals","What does CPU stand for?",["Central Processing Unit","Computer Primary Unit","Central Program Utility","Control Processing User"],0],
+["HTML","Which tag is used for a paragraph?",["<text>","<p>","<para>","<pg>"],1],
+["CSS","Which property rounds corners?",["corner-radius","border-radius","round-border","radius"],1],
+["Python","Which function returns the length of an object?",["count()","size()","len()","length()"],2],
+["C","Which operator represents logical AND?",["&","&&","||","!"],1],
+["C++","Which keyword creates an object dynamically?",["new","make","alloc","create"],0],
+["Logic","What comes next: 2, 4, 8, 16, ?",["18","24","30","32"],3],
+["HTML","Which tag inserts a line break?",["<break>","<br>","<lb>","<newline>"],1],
+["CSS","Which property changes an element's background color?",["bgcolor","background-color","color-bg","background-style"],1],
+["Python","Which value represents a Boolean true?",["True","TRUEONLY","Yes","1true"],0],
+["C","Which operator dereferences a pointer?",["&","*","%","@"],1],
+["C++","What is inheritance used for?",["Reusing/extending class behavior","Printing text","Creating loops","Sorting arrays"],0],
+["JavaScript Basics","Which symbol is commonly used for strict equality?",["=","==","===","!="],2],
+["Computer Fundamentals","Which storage device has no moving parts?",["HDD","SSD","DVD","Floppy"],1]
+];
+
+const points=[100,200,300,500,1000,2000,5000,10000,20000,50000];
+const teams={red:{name:"RED",score:0,color:"red",correct:0,attempted:0},blue:{name:"BLUE",score:0,color:"blue",correct:0,attempted:0},yellow:{name:"YELLOW",score:0,color:"yellow",correct:0,attempted:0},green:{name:"GREEN",score:0,color:"green",correct:0,attempted:0}};
+let selected=null,current=null,index=0,used=[],timer=null,time=30,locked=false,mode="single",order=["red","blue","yellow","green"],turn=0;
+let lifelines={fifty:false,skip:false,change:false};
+let soundOn=true,audioCtx=null;
+
+function save(){localStorage.setItem("pqTeams",JSON.stringify(teams));}
+function load(){try{const x=JSON.parse(localStorage.getItem("pqTeams"));if(x)Object.assign(teams,x)}catch{}}
+load();
+function toast(t){const x=$('#toast');x.textContent=t;x.classList.add('show');setTimeout(()=>x.classList.remove('show'),2500)}
+function beep(type){if(!soundOn)return;try{audioCtx??=new (AudioContext||webkitAudioContext)();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.frequency.value=type==="ok"?700:type==="bad"?170:430;o.connect(g);g.connect(audioCtx.destination);g.gain.setValueAtTime(.06,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+.18);o.start();o.stop(audioCtx.currentTime+.18)}catch{}}
+$('#soundBtn').onclick=()=>{soundOn=!soundOn;$('#soundBtn').textContent=soundOn?"ON":"OFF"};
+
+function scoreboard(){let html="";Object.entries(teams).forEach(([k,t])=>html+=`<div class="score"><span class="${k}-text">● ${t.name}</span><strong>${t.score.toLocaleString()}</strong></div>`);$('#scoreboard').innerHTML=html;["red","blue","yellow","green"].forEach(k=>$('#'+k+'Setup').textContent="Score: "+teams[k].score.toLocaleString())}
+scoreboard();
+
+$$('.team').forEach(el=>el.onclick=()=>{selected=el.dataset.team;$$('.team').forEach(x=>x.classList.remove('selected'));el.classList.add('selected');toast("Team "+teams[selected].name+" selected")});
+
+function resetRound(){used=[];index=0;locked=false;lifelines={fifty:false,skip:false,change:false};clearInterval(timer);$('#fifty').disabled=false;$('#skip').disabled=false;$('#change').disabled=false}
+function startGame(team=selected||"red"){selected=team;mode="single";turn=0;resetRound();$('#setup').classList.add('hidden');$('#result').classList.add('hidden');$('#game').classList.add('active');loadQuestion()}
+function startCompetition(){mode="competition";turn=0;order.forEach(k=>{teams[k].score=0;teams[k].correct=0;teams[k].attempted=0});save();selected=order[0];resetRound();$('#setup').classList.add('hidden');$('#result').classList.add('hidden');$('#game').classList.add('active');loadQuestion()}
+$('#start').onclick=()=>startGame();
+$('#competition').onclick=startCompetition;
+$('#reset').onclick=()=>{localStorage.removeItem("pqTeams");location.reload()};
+$('#playAgain').onclick=()=>startGame(selected);
+
+function nextQuestion(){clearInterval(timer);if(index>=10){finishTurn();return}locked=false;const available=questions.map((_,i)=>i).filter(i=>!used.includes(i));const qi=available[Math.floor(Math.random()*available.length)];used.push(qi);current=questions[qi];$('#qnum').textContent=`Question ${index+1} / 10`;$('#points').textContent=points[index].toLocaleString()+" points";$('#qtext').textContent=current[1];const box=$('#options');box.innerHTML="";current[2].forEach((o,i)=>{const b=document.createElement("button");b.className="option";b.dataset.i=i;b.textContent=String.fromCharCode(65+i)+". "+o;b.onclick=()=>selectOption(b);box.appendChild(b)});$('#lock').disabled=true;$('#turn').textContent=teams[selected].name;startTimer();index++}
+function loadQuestion(){scoreboard();nextQuestion()}
+function selectOption(b){if(locked)return;$$('.option').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');$('#lock').disabled=false;beep("click")}
+function startTimer(){time=30;$('#timer').textContent=time;clearInterval(timer);timer=setInterval(()=>{time--;$('#timer').textContent=time;if(time<=0){clearInterval(timer);locked=true;teams[selected].attempted++;beep("bad");toast("Time up! No points.");setTimeout(nextQuestion,900)}},1000)}
+$('#lock').onclick=()=>{if(locked)return;const sel=$('.option.selected');if(!sel)return;locked=true;clearInterval(timer);teams[selected].attempted++;const ok=+sel.dataset.i===current[3];if(ok){teams[selected].correct++;teams[selected].score+=points[index-1];sel.classList.add('correct');beep("ok");toast("Correct! +"+points[index-1].toLocaleString())}else{sel.classList.add('wrong');$$('.option')[current[3]].classList.add('correct');beep("bad");toast("Incorrect!")}$$('.option').forEach(x=>x.disabled=true);$('#lock').disabled=true;save();scoreboard();setTimeout(nextQuestion,1100)};
+
+$('#fifty').onclick=()=>{if(lifelines.fifty||locked)return;lifelines.fifty=true;$('#fifty').disabled=true;const wrong=[0,1,2,3].filter(i=>i!==current[3]).sort(()=>Math.random()-.5).slice(0,2);wrong.forEach(i=>$$('.option')[i].classList.add('hidden'));beep("click")};
+$('#skip').onclick=()=>{if(lifelines.skip||locked)return;lifelines.skip=true;$('#skip').disabled=true;toast("Question skipped");setTimeout(nextQuestion,500)};
+$('#change').onclick=()=>{if(lifelines.change||locked)return;lifelines.change=true;$('#change').disabled=true;toast("Question changed");nextQuestion()};
+
+function finishTurn(){clearInterval(timer);save();if(mode==="competition"&&turn<3){turn++;selected=order[turn];resetRound();toast("Next team: "+teams[selected].name);setTimeout(loadQuestion,1000)}else showResult()}
+function showResult(){clearInterval(timer);$('#game').classList.remove('active');$('#result').classList.remove('hidden');const t=teams[selected],acc=t.attempted?Math.round(t.correct/t.attempted*100):0;$('#resultText').innerHTML=`Team <b class="${selected}-text">${t.name}</b><br>Score: <b>${t.score.toLocaleString()}</b> • Correct: ${t.correct} • Attempted: ${t.attempted} • Accuracy: ${acc}%`;const sorted=Object.values(teams).sort((a,b)=>b.score-a.score);$('#leaderboard').innerHTML=sorted.map((t,i)=>`<div class="rank"><span>${["🥇","🥈","🥉","4️⃣"][i]} ${t.name}</span><b>${t.score.toLocaleString()}</b></div>`).join("");beep("ok")}
+
+$('#contactForm').onsubmit=e=>{e.preventDefault();toast("Thanks! This demo form is offline and not connected to a server.");e.target.reset()};
+</script>
+</body>
+</html>
